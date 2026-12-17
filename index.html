@@ -9,7 +9,8 @@
   </head>
   <body id="accueil">
     <aside>
-      Maquette de démonstration proposée par monsiteimmobilier.fr. Site non officiel.
+      Maquette de démonstration proposée par monsiteimmobilier.fr. Site non
+      officiel.
     </aside>
     <header>
       <a class="brand" href="#accueil"
@@ -32,8 +33,8 @@
     <main>
       <section class="hero">
         <img
-          src="facades.webp"
-          alt="Façades colorées et toits alsaciens sur une place animée"
+          src="maison.webp"
+          alt="Maison claire aux encadrements en grès rose, vue du jardin"
         />
         <div>
           <small>Mulhouse &nbsp; · &nbsp; Rebberg</small>
@@ -62,36 +63,46 @@
       <section id="biens">
         <small>Nos biens</small>
         <h2>La sélection Maupassant</h2>
-        <article>
-          <img
-            src="rebberg.webp"
-            alt="Terrasse et baies vitrées de la demeure du Rebberg"
-          />
-          <div>
-            <span class="badge">Compromis signé</span>
-            <h3>Demeure familiale au Rebberg</h3>
-            Mulhouse · Haut du Rebberg, proche de la gare
-            <p>270 m² habitables · 5 chambres · Terrain de 2 361 m²</p>
-            <p>
-              Le salon avec cheminée, la salle à manger et la véranda forment un
-              espace de réception de près de 90 m² ouvert sur le parc arboré.
-            </p>
-            <strong>780 000 €</strong><br />Honoraires inclus à la charge du
-            vendeur.
-            <details>
-              <summary>Caractéristiques du bien</summary>
-              <p>
-                Construite en 1950, la maison compte deux niveaux, un grenier et
-                un sous-sol complet avec garage double. Elle dispose d’une salle
-                de bains et de deux WC.
-              </p>
-              Chauffage hybride solaire et gaz · DPE D · Émissions de gaz à
-              effet de serre de 36 kg CO₂/m²/an.
-            </details>
-          </div>
-        </article>
-        <h3>Nos signatures</h3>
-        Ventes récentes à compléter.
+        <form id="filters" autocomplete="off">
+          <label
+            >Secteur<select id="area">
+              <option>Tous les secteurs</option>
+              <option>Mulhouse · Rebberg</option>
+              <option>Colmar</option>
+              <option>Saint-Louis</option>
+              <option>Vignoble alsacien</option>
+            </select></label
+          >
+          <label
+            >Type de bien<select id="kind">
+              <option>Tous les biens</option>
+              <option>Maison</option>
+              <option>Appartement</option>
+            </select></label
+          >
+          <label
+            >Budget maximal (€)<input
+              type="number"
+              min="0"
+              placeholder="Sans limite"
+              id="budget"
+          /></label>
+          <button class="btn">Rechercher</button
+          ><button type="reset">Effacer</button>
+        </form>
+        <p id="count" aria-live="polite">1 bien dans la sélection</p>
+        <a href="#rebberg" id="card"
+          ><article>
+            <img src="rebberg.webp" alt="Terrasse de la demeure" />
+            <div>
+              <span class="badge">Compromis signé</span>
+              <h3>Demeure familiale au Rebberg</h3>
+              Mulhouse · 270 m² · 5 chambres
+              <p><strong>780 000 €</strong></p>
+              <span class="btn">Voir la fiche du bien →</span>
+            </div>
+          </article></a
+        >
       </section>
       <section id="estimer">
         <small>Vendre et estimer</small>
@@ -133,6 +144,13 @@
           >contact@maupassant-immobilier.com</a
         >
       </address>
+      <br /><a
+        class="official"
+        href="https://www.maupassant-immobilier.com/contact/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Contacter l’agence sur son site officiel ↗</a
+      >
       <p><a href="#accueil">Retour en haut ↑</a></p>
     </footer>
     <script>
@@ -147,7 +165,7 @@
       document.onkeydown = (e) => {
         if (e.key === "Escape") toggle(false);
       };
-      const form = document.querySelector("form"),
+      const form = document.querySelector("#estimer form"),
         steps = [...form.querySelectorAll("fieldset")],
         [back, next] = form.querySelectorAll("button");
       let index = 0;
@@ -165,7 +183,7 @@
         form.reset();
         show(0);
         form.hidden = true;
-        const status = document.querySelector("[role=status]");
+        const status = document.querySelector("#estimer [role=status]");
         status.textContent =
           "Simulation terminée. Démonstration : aucune donnée transmise.";
         const restart = document.createElement("button");
@@ -179,5 +197,88 @@
         };
       };
     </script>
+    <dialog id="rebberg" aria-label="Fiche de la demeure du Rebberg">
+      <button class="close" aria-label="Fermer la fiche">×</button
+      ><small>Maison · Mulhouse</small>
+      <article>
+        <img
+          src="rebberg.webp"
+          alt="Terrasse et baies vitrées de la demeure du Rebberg"
+        />
+        <div>
+          <span class="badge">Compromis signé</span>
+          <h3>Demeure familiale au Rebberg</h3>
+          Mulhouse · Haut du Rebberg, proche de la gare
+          <p>270 m² habitables · 5 chambres · Terrain de 2 361 m²</p>
+          <p>
+            Le salon avec cheminée, la salle à manger et la véranda forment un
+            espace de réception de près de 90 m² ouvert sur le parc arboré.
+          </p>
+          <strong>780 000 €</strong><br />Honoraires inclus à la charge du
+          vendeur.
+          <details open>
+            <summary>Caractéristiques du bien</summary>
+            <p>
+              Construite en 1950, la maison compte deux niveaux, un grenier et
+              un sous-sol complet avec garage double. Elle dispose d’une salle
+              de bains et de deux WC.
+            </p>
+            Chauffage hybride solaire et gaz · DPE D · Émissions de gaz à effet
+            de serre de 36 kg CO₂/m²/an.
+          </details>
+        </div>
+      </article>
+      <h3>Se renseigner sur une visite</h3>
+      <p>
+        Un compromis a été signé. Vous pouvez demander à être informé si une
+        visite redevient possible ou si un bien similaire se présente.
+      </p>
+      <form id="visit" autocomplete="off">
+        <label
+          >Nom et prénom<input required maxlength="100" pattern=".*\S.*"
+        /></label>
+        <label>Adresse e-mail<input required type="email" /></label>
+        <label>Téléphone (facultatif)<input type="tel" /></label>
+        <label
+          >Votre demande<textarea rows="4" required>
+Bonjour, pourriez-vous me prévenir si une visite de la demeure du Rebberg devient possible ?</textarea>
+        </label>
+        <button class="btn">Simuler l’envoi →</button>
+      </form>
+      <p id="receipt" role="status">Démonstration : aucune donnée transmise.</p>
+      <a
+        class="official"
+        href="https://www.maupassant-immobilier.com/contact/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Contacter l’agence sur son site officiel ↗</a
+      >
+    </dialog>
+    <button
+      id="feather"
+      aria-label="Ouvrir l’assistant Maupassant"
+      aria-expanded="false"
+      aria-controls="chat"
+    >
+      <img src="plume.png" alt="" />
+    </button>
+    <div id="chat" hidden>
+      <button class="close" aria-label="Fermer l’assistant">×</button
+      ><small>La Plume · Démo</small>
+      <p>Bonjour, comment puis-je vous aider ?</p>
+      <button data-action="biens">Chercher un bien</button
+      ><button data-action="visit">Demander une visite</button
+      ><button data-action="estimer">Estimer mon bien</button
+      ><button data-action="contact">Joindre l’agence</button>
+      <p aria-live="polite" id="answer"></p>
+      <form id="ask" autocomplete="off">
+        <input
+          required
+          aria-label="Votre question"
+          placeholder="Prix, visite, adresse…"
+        /><button aria-label="Poser la question">→</button>
+      </form>
+    </div>
+    <script src="selection.js"></script>
   </body>
 </html>

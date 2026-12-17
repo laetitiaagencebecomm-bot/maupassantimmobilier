@@ -358,3 +358,150 @@ address {
     background: linear-gradient(90deg, #0b1536f7, #0b1536dc 44%, #0b15362b);
   }
 }
+.hero img {
+  left: 0;
+  width: 100%;
+  object-position: 72% center;
+}
+@media (min-width: 651px) {
+  .hero:before {
+    background: linear-gradient(
+      90deg,
+      #081538e8,
+      #081538a8 39%,
+      transparent 79%
+    );
+  }
+}
+@media (max-width: 650px) {
+  .hero {
+    padding-bottom: 82px;
+  }
+  .hero:before {
+    background: linear-gradient(0deg, #060f29fa, #07122ca6 60%, transparent);
+  }
+}
+#filters,
+#ask {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#filters label {
+  flex: 1 1 175px;
+}
+#filters input,
+#filters select,
+#filters button {
+  width: 100%;
+  height: 48px;
+}
+#filters button {
+  width: auto;
+}
+#card article {
+  background: #fff;
+  margin: 16px 0;
+  gap: 0;
+}
+#card article div {
+  padding: clamp(20px, 4vw, 60px);
+}
+#card:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: #c6a352;
+}
+dialog,
+#chat,
+#feather {
+  color: #111b4e;
+  background: #f8f6f1;
+  border: 1px solid #c6a352;
+  box-shadow: 0 10px 40px #09143b38;
+}
+dialog {
+  width: min(980px, 95vw);
+  padding: clamp(18px, 4vw, 56px);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #06102caa;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.close {
+  float: right;
+  position: sticky;
+  top: 0;
+  font: 26px Arial;
+  padding: 4px 11px;
+  border-radius: 50%;
+}
+#visit label {
+  display: block;
+  margin-bottom: 16px;
+}
+#visit input,
+textarea {
+  width: 100%;
+  display: block;
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+}
+.official {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#feather,
+#chat {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+}
+#feather {
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  padding: 8px;
+  background: #f4f2f3;
+}
+#feather img {
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+#chat {
+  width: min(355px, 92vw);
+  bottom: 88px;
+  padding: 20px;
+  max-height: 75dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-radius: 14px;
+}
+#chat p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+#chat [data-action] {
+  padding: 9px;
+  font-size: 13px;
+  border-radius: 20px;
+  margin: 3px 0;
+}
+#chat button:hover,
+#ask button {
+  background: #111b4e;
+  color: white;
+}
+#ask input {
+  flex: 1;
+  min-width: 0;
+}
