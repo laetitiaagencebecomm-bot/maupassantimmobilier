@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Maupassant Immobilier — Mulhouse, Rebberg</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="accueil">
+    <aside>
+      Maquette de démonstration proposée par Be Comm. Site non officiel.
+    </aside>
+    <header>
+      <a class="brand" href="#accueil"
+        ><svg
+          width="48"
+          height="62"
+          viewBox="0 0 48 62"
+          fill="none"
+          stroke="#b18b36"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 60Q16 32 39 8M13 41Q9 12 45 2L40 19L31 24L38 23Q31 37 13 41Z"
+          />
+          <circle cx="13" cy="41" r="5" />
+          <path d="M8 52l7 3-2 4-6-3" /></svg
+        ><span>Maupassant<small>Immobilier</small></span></a
+      >
+      <button id="menu" aria-expanded="false" aria-controls="links">
+        Menu ☰
+      </button>
+      <nav id="links">
+        <a href="#accueil">Accueil</a><a href="#biens">Nos biens</a
+        ><a href="#estimer">Vendre et estimer</a
+        ><a href="#esprit">L’Esprit Maupassant</a
+        ><a class="btn" href="#contact">Nous contacter <b>↗</b></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <img
+          src="villa.webp"
+          alt="Illustration d’une demeure de caractère dans un parc arboré"
+        />
+        <div>
+          <small>Mulhouse &nbsp; · &nbsp; Rebberg</small>
+          <h1>
+            Des maisons qui ont<br /><em>une histoire,</em><br />une agence qui
+            sait<br />la raconter.
+          </h1>
+          <div class="actions">
+            <a class="btn" href="#estimer">Estimer mon bien <b>↗</b></a
+            ><a class="btn ghost" href="#biens">Voir nos biens <b>↓</b></a>
+          </div>
+        </div>
+        <sup>Visuel d’ambiance généré par IA</sup>
+      </section>
+      <section id="esprit">
+        <div>
+          <small>L’Esprit Maupassant</small>
+          <h2>Une agence indépendante<br />au cœur du <em>Rebberg.</em></h2>
+        </div>
+        <p>
+          À Mulhouse, Maupassant Immobilier se consacre aux biens de caractère
+          et à l’immobilier patrimonial. Notre secteur s’étend de Saint-Louis à
+          Colmar, en passant par le vignoble alsacien.
+        </p>
+      </section>
+      <section id="biens">
+        <small>Nos biens</small>
+        <h2>La sélection Maupassant</h2>
+        <p>Photos, descriptifs, prix et disponibilités à compléter.</p>
+        <h3>Nos signatures</h3>
+        Ventes récentes à compléter.
+      </section>
+      <section id="estimer">
+        <small>Vendre et estimer</small>
+        <h2>Estimer mon bien</h2>
+        <form>
+          <fieldset>
+            <legend>1 / 3　Votre bien</legend>
+            <label
+              >Type de bien<select>
+                <option>Maison</option>
+                <option>Appartement</option>
+                <option>Autre</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset hidden disabled>
+            <legend>2 / 3　Adresse</legend>
+            <label>Commune et rue<input required autocomplete="off" /></label>
+          </fieldset>
+          <fieldset hidden disabled>
+            <legend>3 / 3　Coordonnées</legend>
+            <label
+              >Adresse e-mail<input type="email" required autocomplete="off"
+            /></label>
+          </fieldset>
+          <button type="button" hidden>Retour</button>
+          <button class="btn">Continuer →</button>
+        </form>
+        <p role="status">Démonstration : aucune donnée transmise.</p>
+      </section>
+    </main>
+    <footer id="contact">
+      <small>Contact</small>
+      <h2>Maupassant Immobilier</h2>
+      Rebberg, Mulhouse · Téléphone et e-mail à compléter.
+      <p><a href="#accueil">Retour en haut ↑</a></p>
+    </footer>
+    <script>
+      const menu = document.querySelector("#menu"),
+        nav = document.querySelector("nav");
+      function toggle(open) {
+        nav.classList.toggle("open", open);
+        menu.setAttribute("aria-expanded", open);
+      }
+      menu.onclick = () => toggle(!nav.classList.contains("open"));
+      nav.onclick = () => toggle(false);
+      document.onkeydown = (e) => {
+        if (e.key === "Escape") toggle(false);
+      };
+      const form = document.querySelector("form"),
+        steps = [...form.querySelectorAll("fieldset")],
+        [back, next] = form.querySelectorAll("button");
+      let index = 0;
+      function show(i) {
+        index = i;
+        steps.forEach((s, j) => (s.disabled = s.hidden = i !== j));
+        back.hidden = !i;
+        next.textContent = i === 2 ? "Terminer" : "Continuer →";
+        steps[i].querySelector("input,select").focus();
+      }
+      back.onclick = () => show(index - 1);
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        if (index < 2) return show(index + 1);
+        form.reset();
+        show(0);
+        form.hidden = true;
+        const status = document.querySelector("[role=status]");
+        status.textContent =
+          "Simulation terminée. Démonstration : aucune donnée transmise.";
+        const restart = document.createElement("button");
+        restart.textContent = "Recommencer";
+        status.after(restart);
+        restart.onclick = () => {
+          restart.remove();
+          form.hidden = false;
+          status.textContent = "Démonstration : aucune donnée transmise.";
+          show(0);
+        };
+      };
+    </script>
+  </body>
+</html>

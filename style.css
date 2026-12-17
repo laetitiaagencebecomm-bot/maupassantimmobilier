@@ -1,0 +1,286 @@
+@font-face {
+  font-family: DM;
+  src: url(dm-sans.woff2);
+}
+@font-face {
+  font-family: CG;
+  src: url(cormorant-garamond.woff2);
+}
+@font-face {
+  font-family: CG;
+  font-style: italic;
+  src: url(italic.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #111b4e;
+  background: #f8f6f1;
+  font:
+    15px DM,
+    sans-serif;
+}
+aside,
+footer {
+  background: #111b4e;
+  color: white;
+}
+aside {
+  text-align: center;
+  padding: 7px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+header,
+nav,
+.brand,
+.actions,
+.btn,
+small {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding: 17px 6%;
+  position: relative;
+  z-index: 2;
+}
+nav {
+  gap: 3vw;
+  font-size: 14px;
+}
+nav a:hover,
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-color: #c6a352;
+}
+.brand {
+  font: 29px CG;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.brand small {
+  justify-content: center;
+  letter-spacing: 0.48em;
+  font-size: 10px;
+}
+small {
+  font: 12px DM;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  gap: 15px;
+}
+section small:before,
+footer small:before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: #c6a352;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  padding: 12px;
+  background: white;
+  border: 1px solid #ccc;
+}
+button {
+  cursor: pointer;
+}
+#menu {
+  display: none;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 48px;
+  color: white;
+  background: #111b4e;
+  border: 1px solid transparent;
+  font-size: 14px;
+}
+b {
+  font: 20px Arial;
+}
+.btn:hover {
+  background: #32406b;
+}
+section,
+footer {
+  padding: 6vw 8%;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(555px, 46vw, 830px);
+  color: white;
+  padding-block: 5vw;
+}
+.hero img,
+.hero:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.hero:before {
+  content: "";
+  background: linear-gradient(90deg, #06112dcf, #07112a80 37%, transparent 73%);
+  z-index: -1;
+}
+h1,
+h2,
+h3 {
+  font: normal clamp(48px, 5vw, 98px)/0.99 CG;
+  letter-spacing: -0.03em;
+  margin: 26px 0 38px;
+}
+.hero em,
+.hero small,
+footer small {
+  color: #efd393;
+}
+.actions {
+  gap: 14px;
+}
+.hero .btn {
+  background: #e2c17a;
+  color: #101838;
+  height: 53px;
+}
+.hero .ghost {
+  background: #10183833;
+  border-color: #fff9;
+  color: white;
+}
+.hero .btn:hover {
+  background: white;
+  color: #111b4e;
+}
+sup {
+  position: absolute;
+  bottom: 12px;
+  right: 2%;
+  font-size: 10px;
+  text-shadow: 0 1px 3px black;
+}
+h2 {
+  font-size: clamp(38px, 3.8vw, 76px);
+  margin: 18px 0;
+}
+h3 {
+  font-size: 33px;
+  margin-bottom: 12px;
+}
+#esprit {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+}
+p {
+  line-height: 1.85;
+  font-size: 17px;
+  max-width: 540px;
+}
+#biens {
+  background: #ede9df;
+}
+fieldset {
+  border: 0;
+  padding: 20px 0;
+}
+legend {
+  font-size: 19px;
+}
+input,
+select {
+  display: block;
+  width: min(100%, 400px);
+  margin-top: 8px;
+}
+@media (max-width: 980px) {
+  #menu {
+    display: block;
+    background: none;
+    border: none;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #f8f6f1;
+    padding: 25px 7%;
+    gap: 24px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand svg {
+    width: 36px;
+    height: 45px;
+  }
+  header {
+    padding: 12px 4%;
+  }
+  section,
+  footer {
+    padding: 50px 6%;
+  }
+  #esprit {
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+  aside {
+    font-size: 10px;
+  }
+  .hero {
+    min-height: 620px;
+    align-items: end;
+    padding-bottom: 48px;
+  }
+  .hero img {
+    object-position: 69% center;
+  }
+  .hero:before {
+    background: linear-gradient(0deg, #060f29fa, #07122ca6 60%, transparent);
+  }
+  h1 {
+    font-size: 9.65vw;
+    margin: 22px 0 28px;
+  }
+  .actions {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .hero .btn {
+    padding: 0 12px;
+    gap: 8px;
+    font-size: 13px;
+    height: 46px;
+  }
+  small {
+    font-size: 10px;
+  }
+}
