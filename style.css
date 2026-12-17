@@ -511,7 +511,6 @@ body {
 .hero {
   margin: 0;
   padding-inline: 5%;
-  border-radius: 26px;
   overflow: hidden;
   padding-bottom: 110px;
 }
@@ -651,7 +650,6 @@ dialog {
   }
   .hero {
     padding-inline: 4%;
-    border-radius: 18px;
   }
   .hero h1 {
     font-size: 9.2vw;
