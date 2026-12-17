@@ -112,3 +112,15 @@ inquiry.onsubmit = (e) => {
     "Simulation terminée. Démonstration : aucune donnée transmise.";
   receipt.focus();
 };
+const topBars = [...document.querySelectorAll("body > aside, body > header")];
+const sizeHero = () =>
+  document.documentElement.style.setProperty(
+    "--top",
+    topBars.reduce(
+      (height, bar) => height + bar.getBoundingClientRect().height,
+      0,
+    ) + "px",
+  );
+sizeHero();
+const watchBars = new ResizeObserver(sizeHero);
+topBars.forEach((bar) => watchBars.observe(bar));
