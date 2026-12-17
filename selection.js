@@ -80,3 +80,35 @@ el("ask").onsubmit = (e) => {
   e.target.reset();
   chat.scrollTop = chat.scrollHeight;
 };
+const inquiry = el("inquiry"),
+  reason = el("reason");
+const note = inquiry.querySelector("textarea"),
+  receipt = inquiry.querySelector("[role=status]");
+const initialMessage = receipt.textContent;
+const hints = [
+  note.placeholder,
+  "Où se trouve votre bien et quand souhaitez-vous le vendre ?",
+  "Indiquez la commune, le type de bien et sa surface approximative.",
+  "Quels secteurs, quel budget et combien de chambres recherchez-vous ?",
+  "Quel est votre budget et quel type d’investissement envisagez-vous ?",
+  "Quel bien vous intéresse et quelles sont vos disponibilités ?",
+  "Quelle question aimeriez-vous me poser ?",
+];
+reason.onchange = () => (note.placeholder = hints[reason.selectedIndex]);
+inquiry.oninput = () => {
+  receipt.textContent = initialMessage;
+  note.setCustomValidity("");
+};
+inquiry.onsubmit = (e) => {
+  e.preventDefault();
+  if (!note.value.trim()) {
+    note.setCustomValidity("Précisez votre demande.");
+    note.reportValidity();
+    return;
+  }
+  inquiry.reset();
+  reason.onchange();
+  receipt.textContent =
+    "Simulation terminée. Démonstration : aucune donnée transmise.";
+  receipt.focus();
+};

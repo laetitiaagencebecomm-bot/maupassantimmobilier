@@ -138,11 +138,26 @@
       </section>
     </main>
     <footer id="contact">
-      <div class="portrait"><img src="plume.svg" alt="" /></div>
-      <div>
-        <small>Votre contact</small>
-        <h2>Natacha <em>Varoqui</em></h2>
-        Maupassant Immobilier
+      <div class="letter">
+        <small>Nous contacter</small>
+        <h2>Contactez <em>Maupassant Immobilier</em></h2>
+        <p>
+          Vous avez repéré une maison, vous envisagez de vendre ou vous hésitez
+          encore sur la première étape ? Quelques mots sur votre projet
+          suffisent pour commencer.
+        </p>
+        <p>
+          Si vous vendez, je serai votre interlocutrice tout au long de la
+          vente. Ensemble, nous verrons comment présenter votre bien aux
+          acheteurs de la région, de Suisse et d’ailleurs.
+        </p>
+        <p>
+          J’étudie personnellement chaque demande, en toute confidentialité.
+        </p>
+        <div class="signed">
+          <div class="portrait"><img src="plume.svg" alt="" /></div>
+          <em>Natacha Varoqui</em>
+        </div>
         <address>
           44 rue des Carrières · 68100 Mulhouse, Rebberg<br />
           <a href="tel:+33768096868">07 68 09 68 68</a><br /><a
@@ -155,10 +170,41 @@
           href="https://www.maupassant-immobilier.com/contact/"
           target="_blank"
           rel="noopener noreferrer"
-          >Contacter l’agence sur son site officiel ↗</a
+          >Contacter l’agence sur son site officiel →</a
         >
         <p><a href="#accueil">Retour en haut ↑</a></p>
       </div>
+      <form id="inquiry" autocomplete="off">
+        <h3>Parlons de votre projet</h3>
+        <label
+          >Je vous contacte pour…<select required id="reason">
+            <option value="">Choisir un motif</option>
+            <option>Vendre mon bien</option>
+            <option>Faire estimer mon bien</option>
+            <option>Trouver un bien à acheter</option>
+            <option>Préparer un investissement</option>
+            <option>Me renseigner sur une visite</option>
+            <option>Échanger avec vous</option>
+          </select></label
+        >
+        <label
+          >Nom et prénom<input required pattern=".*\S.*" maxlength="100"
+        /></label>
+        <label>Adresse e-mail<input required type="email" /></label>
+        <label>Téléphone (facultatif)<input type="tel" /></label>
+        <label
+          >Votre message<textarea
+            required
+            rows="4"
+            maxlength="2000"
+            placeholder="Parlez-moi de votre projet…"
+          ></textarea>
+        </label>
+        <button class="btn">Simuler l’envoi →</button>
+        <p role="status" tabindex="-1">
+          Démonstration : aucune donnée transmise.
+        </p>
+      </form>
     </footer>
     <script>
       const menu = document.querySelector("#menu"),
@@ -261,7 +307,7 @@ Bonjour, pourriez-vous me prévenir si une visite de la demeure du Rebberg devie
         href="https://www.maupassant-immobilier.com/contact/"
         target="_blank"
         rel="noopener noreferrer"
-        >Contacter l’agence sur son site officiel ↗</a
+        >Contacter l’agence sur son site officiel →</a
       >
     </dialog>
     <button
