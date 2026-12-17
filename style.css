@@ -141,7 +141,7 @@ footer {
 }
 .hero:before {
   content: "";
-  background: linear-gradient(90deg, #06112dcf, #07112a80 37%, transparent 73%);
+  background: linear-gradient(90deg, #07132ef5, #07132edb 34%, transparent 78%);
   z-index: -1;
 }
 h1,
@@ -172,13 +172,6 @@ footer small {
 .hero .btn:hover {
   background: white;
   color: #111b4e;
-}
-sup {
-  position: absolute;
-  bottom: 12px;
-  right: 2%;
-  font-size: 10px;
-  text-shadow: 0 1px 3px black;
 }
 h2 {
   font-size: clamp(38px, 3.8vw, 76px);
@@ -261,7 +254,7 @@ select {
     padding-bottom: 48px;
   }
   .hero img {
-    object-position: 69% center;
+    object-position: 96% center;
   }
   .hero:before {
     background: linear-gradient(0deg, #060f29fa, #07122ca6 60%, transparent);
@@ -335,5 +328,33 @@ address {
   .brand img {
     width: 58px;
     height: 58px;
+  }
+}
+@media (min-width: 1000px) {
+  .hero {
+    background: #101b40;
+    overflow: hidden;
+  }
+  .hero img {
+    left: 10%;
+    width: 115%;
+    object-position: 55% center;
+  }
+  .hero:before {
+    background: linear-gradient(
+      90deg,
+      #101b40 10%,
+      #101b40eb 24%,
+      #101b40b0 40%,
+      transparent 67%
+    );
+  }
+}
+@media (min-width: 651px) and (max-width: 999px) {
+  .hero img {
+    object-position: 100% center;
+  }
+  .hero:before {
+    background: linear-gradient(90deg, #0b1536f7, #0b1536dc 44%, #0b15362b);
   }
 }
