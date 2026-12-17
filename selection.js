@@ -15,6 +15,7 @@ function filter() {
 el("filters").onsubmit = (e) => {
   e.preventDefault();
   filter();
+  location.hash = "biens";
 };
 el("filters").onreset = () => setTimeout(filter);
 el("filters").oninput = filter;

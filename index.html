@@ -48,6 +48,33 @@
           </div>
         </div>
       </section>
+      <form id="filters" autocomplete="off">
+        <label
+          >Secteur<select id="area">
+            <option>Tous les secteurs</option>
+            <option>Mulhouse · Rebberg</option>
+            <option>Colmar</option>
+            <option>Saint-Louis</option>
+            <option>Vignoble alsacien</option>
+          </select></label
+        >
+        <label
+          >Type de bien<select id="kind">
+            <option>Tous les biens</option>
+            <option>Maison</option>
+            <option>Appartement</option>
+          </select></label
+        >
+        <label
+          >Budget maximal (€)<input
+            type="number"
+            min="0"
+            placeholder="Sans limite"
+            id="budget"
+        /></label>
+        <button class="btn">Rechercher</button
+        ><button type="reset">Effacer</button>
+      </form>
       <section id="esprit">
         <div>
           <small>L’Esprit Maupassant</small>
@@ -57,39 +84,15 @@
           À Mulhouse, Maupassant Immobilier se consacre aux biens de caractère
           et à l’immobilier patrimonial. Notre secteur s’étend de Saint-Louis à
           Colmar, en passant par le vignoble alsacien. Nous sommes membres de la
-          Fédération nationale de l’immobilier (FNAIM).
+          Fédération nationale de l’immobilier (FNAIM).<span class="signature"
+            ><img src="plume.svg" alt=""
+          /></span>
         </p>
       </section>
       <section id="biens">
         <small>Nos biens</small>
         <h2>La sélection Maupassant</h2>
-        <form id="filters" autocomplete="off">
-          <label
-            >Secteur<select id="area">
-              <option>Tous les secteurs</option>
-              <option>Mulhouse · Rebberg</option>
-              <option>Colmar</option>
-              <option>Saint-Louis</option>
-              <option>Vignoble alsacien</option>
-            </select></label
-          >
-          <label
-            >Type de bien<select id="kind">
-              <option>Tous les biens</option>
-              <option>Maison</option>
-              <option>Appartement</option>
-            </select></label
-          >
-          <label
-            >Budget maximal (€)<input
-              type="number"
-              min="0"
-              placeholder="Sans limite"
-              id="budget"
-          /></label>
-          <button class="btn">Rechercher</button
-          ><button type="reset">Effacer</button>
-        </form>
+        <a href="#filters" class="adjust">Modifier ma recherche ↑</a>
         <p id="count" aria-live="polite">1 bien dans la sélection</p>
         <a href="#rebberg" id="card"
           ><article>
@@ -135,23 +138,27 @@
       </section>
     </main>
     <footer id="contact">
-      <small>Contact</small>
-      <h2>Maupassant Immobilier</h2>
-      <address>
-        44 rue des Carrières · 68100 Mulhouse, Rebberg<br />Natacha Varoqui ·
-        <a href="tel:+33768096868">07 68 09 68 68</a><br /><a
-          href="mailto:contact@maupassant-immobilier.com"
-          >contact@maupassant-immobilier.com</a
+      <div class="portrait"><img src="plume.svg" alt="" /></div>
+      <div>
+        <small>Votre contact</small>
+        <h2>Natacha <em>Varoqui</em></h2>
+        Maupassant Immobilier
+        <address>
+          44 rue des Carrières · 68100 Mulhouse, Rebberg<br />
+          <a href="tel:+33768096868">07 68 09 68 68</a><br /><a
+            href="mailto:contact@maupassant-immobilier.com"
+            >contact@maupassant-immobilier.com</a
+          >
+        </address>
+        <br /><a
+          class="official"
+          href="https://www.maupassant-immobilier.com/contact/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Contacter l’agence sur son site officiel ↗</a
         >
-      </address>
-      <br /><a
-        class="official"
-        href="https://www.maupassant-immobilier.com/contact/"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Contacter l’agence sur son site officiel ↗</a
-      >
-      <p><a href="#accueil">Retour en haut ↑</a></p>
+        <p><a href="#accueil">Retour en haut ↑</a></p>
+      </div>
     </footer>
     <script>
       const menu = document.querySelector("#menu"),
@@ -228,6 +235,9 @@
           </details>
         </div>
       </article>
+      <div class="advisor">
+        <img src="plume.svg" alt="" />Votre contact · Natacha Varoqui
+      </div>
       <h3>Se renseigner sur une visite</h3>
       <p>
         Un compromis a été signé. Vous pouvez demander à être informé si une
@@ -260,11 +270,11 @@ Bonjour, pourriez-vous me prévenir si une visite de la demeure du Rebberg devie
       aria-expanded="false"
       aria-controls="chat"
     >
-      <img src="plume.png" alt="" />
+      <img src="plume.svg" alt="" />
     </button>
     <div id="chat" hidden>
       <button class="close" aria-label="Fermer l’assistant">×</button
-      ><small>La Plume · Démo</small>
+      ><small><img src="plume.svg" height="34" alt="" /> La Plume · Démo</small>
       <p>Bonjour, comment puis-je vous aider ?</p>
       <button data-action="biens">Chercher un bien</button
       ><button data-action="visit">Demander une visite</button
